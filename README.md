@@ -138,6 +138,8 @@ node -v
 Debe mostrar un numero con la version de Node.js instalada
 
 ### 📦 Instalar `npm` (Manejador de Paquetes)
+Este proyecto usa `pnpm` como manejador de paquetes. `npm` se instala únicamente por compatibilidad.
+
 1. Instalar `npm` a traves de `pnpm`
 
 ```console
