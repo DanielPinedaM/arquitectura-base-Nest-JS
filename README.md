@@ -400,7 +400,7 @@ Debe mostrar un numero con la version de Herdr instalada
 5. Instalar skill de herdr
 
 ```console
-npx skills add https://github.com/herdrdev/herdr --skill herdr
+pnpm dlx skills add https://github.com/herdrdev/herdr --skill herdr
 ```
 
 6. La terminal hace las siguientes preguntas:
