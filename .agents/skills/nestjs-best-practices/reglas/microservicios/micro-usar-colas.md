@@ -16,7 +16,7 @@ Usa `@nestjs/bullmq` para el procesamiento de trabajos en segundo plano. Las col
 @Controller('reports')
 export class ReportsController {
   @Post()
-  async generate(@Body() dto: GenerateReportDto): Promise<Report> {
+  async generate(@Body({ schema: generateReportSchema }) dto: GenerateReportDto): Promise<Report> {
     // Esto bloquea la petición potencialmente durante minutos
     const data = await this.fetchLargeDataset(dto);
     const report = await this.processData(data); // ¡Lento!

@@ -72,11 +72,11 @@ export class CommentsService {
   }
 }
 
-// Usa un validation pipe para eliminar el HTML
-import { createZodDto } from 'nestjs-zod';
+// Usa el validation pipe para eliminar el HTML: el StandardSchemaValidationPipe global
+// aplica los .transform() del schema al validar @Body({ schema: createPostSchema })
 import { z } from 'zod';
 
-const createPostSchema = z.object({
+export const createPostSchema = z.object({
   title: z
     .string()
     .max(1000)
@@ -90,7 +90,7 @@ const createPostSchema = z.object({
   ),
 });
 
-export class CreatePostDto extends createZodDto(createPostSchema) {}
+export type CreatePostDto = z.infer<typeof createPostSchema>;
 
 // Establece headers Content-Type correctos
 @Controller('api')

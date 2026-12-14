@@ -130,13 +130,13 @@ export class SanitizeHtmlPipe implements PipeTransform<string, string> {
   }
 }
 
-// Validation pipe global con transformación
-// Transforma automáticamente a los tipos declarados en cada schema de zod
-app.useGlobalPipes(new ZodValidationPipe());
+// Validation pipe global con transformación (StandardSchemaValidationPipe de @nestjs/common)
+// Valida cada parámetro que declara un schema de zod y le entrega al handler el valor transformado
+app.useGlobalPipes(new StandardSchemaValidationPipe());
 
 // DTO con la transformación integrada en el schema
 // z.object() elimina las propiedades que no son del DTO, z.strictObject() lanza una excepción ante propiedades adicionales
-const findProductsSchema = z.strictObject({
+export const findProductsSchema = z.strictObject({
   page: z.coerce.number().int().min(1).default(1), // Convierte los query strings en números
 
   limit: z.coerce.number().int().min(1).max(100).default(10),
@@ -150,10 +150,10 @@ const findProductsSchema = z.strictObject({
     .optional(),
 });
 
-export class FindProductsDto extends createZodDto(findProductsSchema) {}
+export type FindProductsDto = z.infer<typeof findProductsSchema>;
 
 @Get()
-async findAll(@Query() dto: FindProductsDto): Promise<Product[]> {
+async findAll(@Query({ schema: findProductsSchema }) dto: FindProductsDto): Promise<Product[]> {
   // dto ya está transformado y validado
   return this.productsService.findAll(dto);
 }

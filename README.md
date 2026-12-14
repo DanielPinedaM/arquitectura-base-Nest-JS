@@ -16,7 +16,7 @@ Agrega _tipado estático_ al lenguaje, permitiendo detectar errores durante el d
 ## [Prisma ORM 7](https://youtu.be/vUcNydH1tz0?si=mc11vxHJpcCs_5Qj)
 Prisma se basa en un _esquema declarativo_ (_`schema.prisma`_) como _única fuente de verdad_, que genera un _cliente tipado_ y sincroniza la base de datos mediante _migraciones versionadas_. A diferencia de _TypeORM_, donde entidades y base de datos pueden desincronizarse, Prisma garantiza consistencia explícita entre _esquema_ y BD, con _type-safety_ en _tiempo de compilación_ que reduce _errores de mapeo_.
 
-## [nestjs-zod](https://youtu.be/bUzGfrjg66M?si=PqQtfsXKDVA0HnuP)
+## [Zod 4](https://youtu.be/bUzGfrjg66M?si=PqQtfsXKDVA0HnuP)
 Permite utilizar la _misma sintaxis de código_ y reutilizar los mismos _esquemas de validación_ en frontend y backend de Node.js. Además, se integra con _TypeScript_, ofrece validación de tipos en _tiempo de compilación_ y validación de datos en _tiempo de ejecución (runtime)_. En frontend valida _formularios_ y _datos de entrada_, con integración con _React Hook Form_ (React) y [_Forms with Signals_ (Angular)](https://angular.dev/guide/forms/signals/validation). En backend valida _`body`_, _`query`_ y _`params`_ de las _solicitudes http_, garantizando la integridad de los datos antes de procesarlos.
 
 ## PostgreSQL 18
@@ -568,12 +568,12 @@ Para que los scripts `debug:*` sirvan para depurar se tiene que escribir `debugg
 ```ts
 import { ConfigService } from '@nestjs/config';
 import { Controller, Get } from '@nestjs/common';
-import { ENV_VARS, EnvironmentClass } from 'environments/env-config';
+import { ENV_VARS, EnvironmentVariables } from 'environments/env-config.schemas';
 
 @ApiTags('Example')
 @Controller('endpoint-example')
 export class ExampleController {
-  constructor(private env: ConfigService<EnvironmentClass>) {}
+  constructor(private env: ConfigService<EnvironmentVariables>) {}
 
   @ApiOperation({ summary: 'Obtiene el ambiente de ejecución' })
   @Get('my-environment')
@@ -1064,7 +1064,7 @@ Leer estas skills. Cuando las skills se contradicen, prevalece la que tenga el n
 Explica cada uno de los siguientes puntos con teoría y ejemplos, sin saltarte ninguno, basándote en ambas skills. Cuando sea posible, muestra un ejemplo correcto y uno incorrecto:
 - Explicar feature arquitecture definido en la skill `nestjs-conventions` y su relacion con estructura de archivos y carpetas y enrutador de Nest.js (`@Controller`, `@Get`, `@Post`, `@Put`, `@Patch` y `@Delete`)
 
-- Esquema de Zod 4 en un DTO de Nest.js con createZodDto y ZodValidationPipe de `nestjs-zod`
+- Esquema de Zod 4 en un DTO de Nest.js con la opción `schema` de `@Body()` y el `StandardSchemaValidationPipe` nativo
 ```
 
 ## `nestjs-best-practices`
@@ -1225,7 +1225,7 @@ Esta skill está basada en [este repositorio de GitHub](https://github.com/aniva
 - Breaking changes de Zod 4 para escribir código de Zod actualizado
 
 ```bash
-/zod-4 Explícame con teoría y ejemplo: esquema de Zod 4 en un DTO de Nest.js con createZodDto y ZodValidationPipe de `nestjs-zod`
+/zod-4 Explícame con teoría y ejemplo: esquema de Zod 4 en un DTO de Nest.js con la opción `schema` de `@Body()` y el `StandardSchemaValidationPipe` nativo
 ```
 
 # **MCP** Configurados en este Proyecto

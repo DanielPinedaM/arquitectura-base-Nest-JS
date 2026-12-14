@@ -94,7 +94,7 @@ export class OrdersController {
   ) {}
 
   @Post()
-  async create(@CurrentUser() user: User, @Body() dto: CreateOrderDto) {
+  async create(@CurrentUser() user: User, @Body({ schema: createOrderSchema }) dto: CreateOrderDto) {
     const order = await this.orders.create(user.id, dto);
     await this.payment.charge(order);
     await this.notifications.sendOrderConfirmation(order);

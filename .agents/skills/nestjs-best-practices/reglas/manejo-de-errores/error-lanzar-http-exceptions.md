@@ -79,7 +79,7 @@ export class UsersController {
   }
 
   @Post()
-  create(@Body() dto: CreateUserDto): Promise<User> {
+  create(@Body({ schema: createUserSchema }) dto: CreateUserDto): Promise<User> {
     return this.usersService.create(dto);
   }
 }

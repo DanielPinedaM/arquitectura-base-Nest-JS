@@ -35,10 +35,10 @@ Cuando las fuentes se contradicen, gana la de número menor en la columna **Prio
 # Resumen de la Skill `nestjs-conventions`
 
 ## Validaciones
-* Usar `nestjs-zod` para validar DTOs: definir el schema con Zod (`z.object({...})`), crear el DTO con `createZodDto(schema)` como clase (no como `type`/`z.infer`), y aplicar la validación global con el `ZodValidationPipe` de `nestjs-zod` en lugar del `ValidationPipe` nativo
+* Usar el soporte nativo de Zod de Nest.js para validar DTOs: definir el schema con Zod (`z.object({...})`), declarar el DTO como `type` inferido del schema (`export type CreateUserDto = z.infer<typeof createUserSchema>`), pasar el schema en la opción `schema` del decorador del parámetro (`@Body({ schema: createUserSchema }) createUserDto: CreateUserDto`, `@Query({ schema: listUsersQuerySchema })`, `@Param({ schema: userIdParamSchema })`) y aplicar la validación global con el `StandardSchemaValidationPipe` de `@nestjs/common` en lugar del `ValidationPipe`
 
 * **PROHIBIDO** usar `class-validator` y `class-transformer` (`@IsString()`, `@IsNotEmpty()`, `@IsEmail()`, `class-transformer`, `ValidationPipe` nativo de `@nestjs/common`, o cualquier DTO basado en decoradores) para validar requests, params o body
 
-* **PROHIBIDO** usar Zod sin `nestjs-zod`: pipes de validación custom hechos a mano, DTOs como `type`/`z.infer` sin pasar por `createZodDto`, o `safeParse`/`parse` manual dentro de controllers o handlers
+* **PROHIBIDO** usar Zod sin el `StandardSchemaValidationPipe`: librerías de terceros para integrar Zod con Nest.js, pipes de validación custom hechos a mano, DTOs como clase, recibir un DTO en `@Body()`, `@Query()` o `@Param()` sin pasar su schema en la opción `schema`, o `safeParse`/`parse` manual dentro de controllers o handlers
 
 * Los Zod schema deben definirse en un archivo `.schemas.ts` separado, ubicado en la carpeta mas cercana del módulo o recurso donde se utiliza el DTO.

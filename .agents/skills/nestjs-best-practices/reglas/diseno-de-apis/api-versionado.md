@@ -119,7 +119,7 @@ export class UsersController {
 
   @Post()
   @Version(VERSION_NEUTRAL) // Disponible en todas las versiones
-  create(@Body() dto: CreateUserDto): Promise<User> {
+  create(@Body({ schema: createUserSchema }) dto: CreateUserDto): Promise<User> {
     return this.usersService.create(dto);
   }
 }

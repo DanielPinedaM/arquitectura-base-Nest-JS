@@ -16,13 +16,13 @@ Usa `@nestjs/throttler` para limitar la tasa de peticiones por cliente. Aplica l
 @Controller('auth')
 export class AuthController {
   @Post('login')
-  async login(@Body() dto: LoginDto): Promise<TokenResponse> {
+  async login(@Body({ schema: loginSchema }) dto: LoginDto): Promise<TokenResponse> {
     // Los atacantes pueden hacer fuerza bruta sobre las credenciales
     return this.authService.login(dto);
   }
 
   @Post('forgot-password')
-  async forgotPassword(@Body() dto: ForgotPasswordDto): Promise<void> {
+  async forgotPassword(@Body({ schema: forgotPasswordSchema }) dto: ForgotPasswordDto): Promise<void> {
     // Se puede abusar para enviar spam de emails a los usuarios
     return this.authService.sendResetEmail(dto.email);
   }
@@ -80,13 +80,13 @@ export class AppModule {}
 export class AuthController {
   @Post('login')
   @Throttle({ short: { limit: 5, ttl: 60000 } }) // 5 intentos por minuto
-  async login(@Body() dto: LoginDto): Promise<TokenResponse> {
+  async login(@Body({ schema: loginSchema }) dto: LoginDto): Promise<TokenResponse> {
     return this.authService.login(dto);
   }
 
   @Post('forgot-password')
   @Throttle({ short: { limit: 3, ttl: 3600000 } }) // 3 por hora
-  async forgotPassword(@Body() dto: ForgotPasswordDto): Promise<void> {
+  async forgotPassword(@Body({ schema: forgotPasswordSchema }) dto: ForgotPasswordDto): Promise<void> {
     return this.authService.sendResetEmail(dto.email);
   }
 }

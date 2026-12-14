@@ -41,8 +41,10 @@ describe('Users API', () => {
 ```typescript
 // Setup correcto de los tests E2E
 import { Test, TestingModule } from '@nestjs/testing';
-import { INestApplication } from '@nestjs/common';
-import { ZodValidationPipe } from 'nestjs-zod';
+import {
+  INestApplication,
+  StandardSchemaValidationPipe,
+} from '@nestjs/common';
 import * as request from 'supertest';
 import { AppModule } from '../src/app.module';
 
@@ -57,7 +59,7 @@ describe('UsersController (e2e)', () => {
     app = moduleFixture.createNestApplication();
 
     // Aplica la misma configuración que en producción
-    app.useGlobalPipes(new ZodValidationPipe());
+    app.useGlobalPipes(new StandardSchemaValidationPipe());
 
     await app.init();
   });
@@ -85,7 +87,10 @@ describe('UsersController (e2e)', () => {
         .send({ name: 'John', email: 'invalid-email' })
         .expect(400)
         .expect((res) => {
-          expect(res.body.message).toContain('email');
+          // StandardSchemaValidationPipe responde message como un array de "campo: mensaje"
+          expect(res.body.message).toContainEqual(
+            expect.stringMatching(/^email: /),
+          );
         });
     });
   });
@@ -110,7 +115,7 @@ describe('Protected Routes (e2e)', () => {
     }).compile();
 
     app = moduleFixture.createNestApplication();
-    app.useGlobalPipes(new ZodValidationPipe());
+    app.useGlobalPipes(new StandardSchemaValidationPipe());
     await app.init();
 
     // Obtiene el token de autenticación
