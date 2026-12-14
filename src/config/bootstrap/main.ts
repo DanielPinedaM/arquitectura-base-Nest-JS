@@ -2,7 +2,10 @@ import { AppModule } from '@/app/modules/app.module';
 import { INestApplication } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
-import { ENV_VARS, EnvironmentClass } from 'environments/env-config.schemas';
+import {
+  ENV_VARS,
+  EnvironmentVariables,
+} from 'environments/env-config.schemas';
 import { json } from 'express';
 
 // #region configuracion de Nest JS
@@ -28,7 +31,7 @@ async function bootstrap(): Promise<void> {
   const app: INestApplication = await NestFactory.create(AppModule, {
     logger: ['error', 'warn'],
   });
-  const env: ConfigService<EnvironmentClass> = app.get(ConfigService);
+  const env: ConfigService<EnvironmentVariables> = app.get(ConfigService);
 
   const loggerService: LoggerService = app.get(LoggerService);
   loggerService.ensureLogDirectories();

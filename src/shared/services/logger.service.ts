@@ -2,7 +2,10 @@ import { log } from '@/shared/data-types/constants/logger.const';
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { randomBytes } from 'crypto';
-import { ENV_VARS, EnvironmentClass } from 'environments/env-config.schemas';
+import {
+  ENV_VARS,
+  EnvironmentVariables,
+} from 'environments/env-config.schemas';
 import * as fs from 'fs-extra';
 import { DateTime } from 'luxon';
 import * as path from 'path';
@@ -14,7 +17,7 @@ export class LoggerService {
   private readonly ROOT_LOGS_DIR: string = path.join(process.cwd(), 'logs');
   readonly saveLog: pino.Logger;
 
-  constructor(private readonly env: ConfigService<EnvironmentClass>) {
+  constructor(private readonly env: ConfigService<EnvironmentVariables>) {
     /* createFileLogger() ya se encarga de crear la carpeta del ambiente */
     this.saveLog = this.createFileLogger();
   }

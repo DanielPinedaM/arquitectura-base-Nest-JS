@@ -1,7 +1,10 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule, TypeOrmModuleOptions } from '@nestjs/typeorm';
-import { ENV_VARS, EnvironmentClass } from 'environments/env-config.schemas';
+import {
+  ENV_VARS,
+  EnvironmentVariables,
+} from 'environments/env-config.schemas';
 
 /**
  * ConfigModule ya se registra como global en AppModule junto con la validacion
@@ -13,7 +16,7 @@ import { ENV_VARS, EnvironmentClass } from 'environments/env-config.schemas';
  * se conoce en runtime (DB_TYPE), por eso se afirma el tipo al final del objeto
  * en vez de tipar type como any */
 const databaseConnection = (
-  env: ConfigService<EnvironmentClass>,
+  env: ConfigService<EnvironmentVariables>,
 ): TypeOrmModuleOptions =>
   ({
     type: env.get<TypeOrmModuleOptions['type']>(ENV_VARS.DB_TYPE),
@@ -35,7 +38,7 @@ const databaseConnection = (
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
-      useFactory: (env: ConfigService<EnvironmentClass>) =>
+      useFactory: (env: ConfigService<EnvironmentVariables>) =>
         databaseConnection(env),
     }),
   ],

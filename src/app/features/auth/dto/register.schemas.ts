@@ -1,7 +1,6 @@
-import { createZodDto, type ZodDto } from 'nestjs-zod';
 import { z } from 'zod';
 
-const registerSchema = z.object({
+export const registerSchema = z.object({
   email: z
     .string()
     .trim()
@@ -16,7 +15,4 @@ const registerSchema = z.object({
     .meta({ description: 'Contraseña del usuario' }),
 });
 
-const RegisterDtoBase: ZodDto<typeof registerSchema, false> =
-  createZodDto(registerSchema);
-
-export class RegisterDto extends RegisterDtoBase {}
+export type RegisterDto = z.infer<typeof registerSchema>;

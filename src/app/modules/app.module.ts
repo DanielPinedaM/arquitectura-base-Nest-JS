@@ -7,8 +7,8 @@ import { JwtModule } from '@nestjs/jwt';
 import { ScheduleModule } from '@nestjs/schedule';
 import {
   ENV_VARS,
-  EnvironmentClass,
-  validateEnvironment,
+  environmentSchema,
+  EnvironmentVariables,
 } from 'environments/env-config.schemas';
 
 /**
@@ -40,12 +40,12 @@ if (!process.env.NODE_ENV) {
        * que se carguen dos ambientes distintos al mismo tiempo */
       ignoreEnvFile: true,
       isGlobal: true,
-      validate: validateEnvironment,
+      validationSchema: environmentSchema,
     }),
     JwtModule.registerAsync({
       global: true,
       inject: [ConfigService],
-      useFactory: (env: ConfigService<EnvironmentClass>) => ({
+      useFactory: (env: ConfigService<EnvironmentVariables>) => ({
         secret: env.get(ENV_VARS.JWT_SECRET_KEY, { infer: true }),
         signOptions: { expiresIn: '24h' },
       }),

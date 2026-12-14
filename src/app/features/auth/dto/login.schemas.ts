@@ -1,7 +1,6 @@
-import { createZodDto, type ZodDto } from 'nestjs-zod';
 import { z } from 'zod';
 
-const loginSchema = z.object({
+export const loginSchema = z.object({
   email: z
     .string({ error: 'Correo es obligatorio' })
     .min(1, 'Correo es obligatorio')
@@ -12,7 +11,4 @@ const loginSchema = z.object({
     .min(1, 'Contraseña es obligatoria'),
 });
 
-const LoginDtoBase: ZodDto<typeof loginSchema, false> =
-  createZodDto(loginSchema);
-
-export class LoginDto extends LoginDtoBase {}
+export type LoginDto = z.infer<typeof loginSchema>;

@@ -1,5 +1,3 @@
-import { log } from '@/shared/data-types/constants/logger.const';
-import { createZodDto, type ZodDto } from 'nestjs-zod';
 import { z } from 'zod';
 
 /** NOMBRES DE LAS VARIABLES DE ENTORNO */
@@ -51,7 +49,7 @@ const envBoolean = z.preprocess(
 /* *******************************
  * TIPAR LAS VARIABLES DE ENTORNO *
  * ******************************** */
-const environmentSchema = z.object({
+export const environmentSchema = z.object({
   // #region configurar Nest JS
   NODE_ENV: z.enum(['localhost', 'production', 'test']),
 
@@ -107,23 +105,4 @@ const environmentSchema = z.object({
   // #endregion conexion a la base de datos
 });
 
-const EnvironmentClassBase: ZodDto<typeof environmentSchema, false> =
-  createZodDto(environmentSchema);
-
-export class EnvironmentClass extends EnvironmentClassBase {}
-
-export function validateEnvironment(
-  config: Record<string, unknown>,
-): EnvironmentClass {
-  const validatedConfig = EnvironmentClass.schema.safeParse(config);
-
-  if (!validatedConfig.success) {
-    const errorsStringify = JSON.stringify(validatedConfig.error.issues);
-    log.error(
-      `\x1b[31m error al configurar tipos de datos a las variables de entorno, verifique que las keys del enum ENV_VARS y la class EnvironmentClass q hay en env-config.ts coincida con los archivos env q estan dentro de la carpeta envinronments ${errorsStringify}\x1b[0m`,
-    );
-    throw new Error(errorsStringify);
-  }
-
-  return validatedConfig.data;
-}
+export type EnvironmentVariables = z.infer<typeof environmentSchema>;

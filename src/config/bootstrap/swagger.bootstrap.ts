@@ -6,12 +6,14 @@ import {
 import { INestApplication } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { DocumentBuilder, OpenAPIObject, SwaggerModule } from '@nestjs/swagger';
-import { ENV_VARS, EnvironmentClass } from 'environments/env-config.schemas';
-import { cleanupOpenApiDoc } from 'nestjs-zod';
+import {
+  ENV_VARS,
+  EnvironmentVariables,
+} from 'environments/env-config.schemas';
 
 /** swagger: documentación de la API */
 export function configSwagger(app: INestApplication): void {
-  const env: ConfigService<EnvironmentClass> = app.get(ConfigService);
+  const env: ConfigService<EnvironmentVariables> = app.get(ConfigService);
   const NODE_ENV: string = env.get<string>(ENV_VARS.NODE_ENV)!;
 
   /**
@@ -26,7 +28,7 @@ export function configSwagger(app: INestApplication): void {
     .build();
 
   const document: OpenAPIObject = SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('docs', app, cleanupOpenApiDoc(document), {
+  SwaggerModule.setup('docs', app, document, {
     useGlobalPrefix: false,
   });
 }

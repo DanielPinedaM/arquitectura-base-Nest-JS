@@ -23,7 +23,10 @@ import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import { InjectRepository } from '@nestjs/typeorm';
 import * as bcrypt from 'bcrypt';
-import { ENV_VARS, EnvironmentClass } from 'environments/env-config.schemas';
+import {
+  ENV_VARS,
+  EnvironmentVariables,
+} from 'environments/env-config.schemas';
 import type { Response } from 'express';
 import { Repository } from 'typeorm';
 
@@ -41,7 +44,7 @@ export class AuthService {
   constructor(
     private readonly jwtService: JwtService,
     private readonly cryptoService: CryptoService,
-    private readonly env: ConfigService<EnvironmentClass>,
+    private readonly env: ConfigService<EnvironmentVariables>,
 
     @InjectRepository(Users)
     private readonly usersRepository: Repository<Users>,
