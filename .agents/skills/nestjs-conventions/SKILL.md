@@ -492,11 +492,6 @@ import { CryptoService } from '../../../shared/services/crypto.service';
 import { AuthInterface } from './data-types/interface/auth.interfaces';
 ```
 
-```ts
-// incorrecto porque se escribe ../ en lugar de usar el alias environments/
-import { ENV_VARS, EnvironmentClass } from '../../../../environments/env-config';
-```
-
 ## Comentarios Semánticos
 Todo comentario debe ser semántico: declara su intención con una sintaxis estándar que el editor entiende, en lugar de texto libre. Se usan dos sintaxis:
 
