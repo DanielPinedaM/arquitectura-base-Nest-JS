@@ -41,7 +41,7 @@ export class EmailService {
 ```typescript
 // Configura una configuración validada
 import { ConfigModule, ConfigService, registerAs } from '@nestjs/config';
-import * as Joi from 'joi';
+import { z } from 'zod';
 
 // config/database.config.ts
 export const databaseConfig = registerAs('database', () => ({
@@ -60,18 +60,19 @@ export const appConfig = registerAs('app', () => ({
 }));
 
 // config/validation.schemas.ts
-export const validationSchema = Joi.object({
-  NODE_ENV: Joi.string()
-    .valid('development', 'production', 'test')
+// Las variables sin .default() son obligatorias: si faltan o están vacías, la app no arranca
+export const validationSchema = z.object({
+  NODE_ENV: z
+    .enum(['development', 'production', 'test'])
     .default('development'),
-  PORT: Joi.number().default(3000),
-  DB_HOST: Joi.string().required(),
-  DB_PORT: Joi.number().default(5432),
-  DB_USERNAME: Joi.string().required(),
-  DB_PASSWORD: Joi.string().required(),
-  DB_NAME: Joi.string().required(),
-  JWT_SECRET: Joi.string().min(32).required(),
-  REDIS_URL: Joi.string().uri().required(),
+  PORT: z.coerce.number().int().positive().default(3000),
+  DB_HOST: z.string().min(1),
+  DB_PORT: z.coerce.number().int().positive().default(5432),
+  DB_USERNAME: z.string().min(1),
+  DB_PASSWORD: z.string().min(1),
+  DB_NAME: z.string().min(1),
+  JWT_SECRET: z.string().min(32),
+  REDIS_URL: z.url(),
 });
 
 // app.module.ts
@@ -80,11 +81,10 @@ export const validationSchema = Joi.object({
     ConfigModule.forRoot({
       isGlobal: true, // Disponible en todas partes sin importarlo
       load: [databaseConfig, appConfig],
+      // @nestjs/config acepta el schema de Zod directamente (Standard Schema).
+      // Informa todas las variables inválidas, y las variables que el schema no
+      // declara siguen disponibles en ConfigService
       validationSchema,
-      validationOptions: {
-        abortEarly: true, // Se detiene en el primer error
-        allowUnknown: true, // Permite otras variables de entorno
-      },
     }),
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
@@ -164,4 +164,4 @@ ConfigModule.forRoot({
 // DB_PORT=5432
 ```
 
-Referencia: [NestJS Configuration](https://docs.nestjs.com/techniques/configuration)
+Referencia: [NestJS Configuration](https://docs.nestjs.com/application/configuration)
