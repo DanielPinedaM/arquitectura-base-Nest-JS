@@ -27,9 +27,7 @@
     "dist:prod": "node --env-file=./environments/.env.production dist/src/config/bootstrap/main",
     "debug:local": "nest start --debug 9000 --watch --env-file environments/.env.localhost",
     "debug:prod": "nest start --debug 9000 --watch --env-file environments/.env.production",
-    "debug:test": "nest start --debug 9000 --watch --env-file environments/.env.test",
-    "format": "prettier --write \"{src,environments}/**/*.ts\"",
-    "lint": "eslint \"{src,environments,apps,libs}/**/*.ts\" --fix"
+    "debug:test": "nest start --debug 9000 --watch --env-file environments/.env.test"
   },
   "dependencies": {
     "@nestjs/axios": "^12.0.1",
@@ -59,7 +57,6 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
     "@nestjs/cli": "^12.0.10",
     "@nestjs/schematics": "^12.0.10",
     "@types/bcrypt": "^6.0.0",
@@ -68,16 +65,10 @@
     "@types/express": "^5.0.6",
     "@types/fs-extra": "^11.0.4",
     "@types/node": "^26.6.5",
-    "eslint": "^10.13.0",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-prettier": "^5.5.7",
-    "globals": "^17.13.0",
-    "prettier": "^3.9.10",
     "source-map-support": "^0.5.21",
     "ts-loader": "^9.6.2",
     "ts-node": "^10.9.2",
     "tsconfig-paths": "^4.2.0",
-    "typescript": "6.0.3",
-    "typescript-eslint": "^8.72.0"
+    "typescript": "6.0.3"
   }
 }
