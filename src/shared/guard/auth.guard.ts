@@ -18,9 +18,6 @@ interface IAuthCookies {
 export class AuthGuard implements CanActivate {
   constructor(private readonly jwtService: JwtService) {}
 
-  /* eslint-disable-next-line @typescript-eslint/require-await --
-     CanActivate admite un resultado sincrono o una promesa; se conserva la
-     firma asincrona porque es la que expone la guard hacia Nest */
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const request: ExpressRequest = context
       .switchToHttp()

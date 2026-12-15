@@ -15,9 +15,6 @@ interface ICipherKeys {
 export class CryptoService {
   constructor(private readonly env: ConfigService<EnvironmentVariables>) {}
 
-  /* eslint-disable-next-line @typescript-eslint/require-await --
-     la firma asincrona es parte del contrato publico del service: los callers
-     hacen await y encadenan estas llamadas dentro de un Promise.all */
   async encrypt(text: string): Promise<string> {
     const { key, iv } = this.getCipherKeys();
 
@@ -33,8 +30,6 @@ export class CryptoService {
     return encrypted.toString();
   }
 
-  /* eslint-disable-next-line @typescript-eslint/require-await --
-     misma razon que encrypt(): la firma asincrona es parte del contrato */
   async decrypt(encryptedText: string): Promise<string> {
     const { key, iv } = this.getCipherKeys();
 
