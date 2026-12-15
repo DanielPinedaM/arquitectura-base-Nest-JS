@@ -1,3 +1,4 @@
+import { ENV_VARS } from 'environments/data-types/enum/environment.enum';
 import { z } from 'zod';
 
 /** AES-128-CBC exige que la llave y el vector midan exactamente 16 bytes */
@@ -70,6 +71,6 @@ export const environmentSchema = z.object({
 
   DB_RETRY_DELAY: envNumber,
   // #endregion conexion a la base de datos
-});
+} satisfies Record<ENV_VARS, z.ZodType>);
 
 export type EnvironmentVariables = z.infer<typeof environmentSchema>;
