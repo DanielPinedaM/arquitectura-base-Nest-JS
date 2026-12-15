@@ -3,6 +3,8 @@ import { z } from 'zod';
 /** AES-128-CBC exige que la llave y el vector midan exactamente 16 bytes */
 const AES_KEY_LENGTH: number = 16;
 
+const envString = z.string().trim().min(1, 'debe tener al menos 1 carácter');
+
 const envNumber = z.coerce.number();
 
 const toBoolean = (value: unknown): boolean =>
@@ -26,7 +28,7 @@ export const environmentSchema = z.object({
   // #endregion configurar Nest JS
 
   // #region JWT
-  JWT_SECRET_KEY: z.string(),
+  JWT_SECRET_KEY: envString,
   // #endregion JWT
 
   // #region encriptar y desencriptar texto
@@ -46,19 +48,19 @@ export const environmentSchema = z.object({
   // #endregion encriptar y desencriptar texto
 
   // #region conexion a la base de datos
-  DB_TYPE: z.string(),
+  DB_TYPE: envString,
 
-  DB_HOST: z.string(),
+  DB_HOST: envString,
 
   DB_PORT: envNumber,
 
-  DB_USERNAME: z.string(),
+  DB_USERNAME: envString,
 
-  DB_PASSWORD: z.string(),
+  DB_PASSWORD: envString,
 
-  DB_NAME: z.string(),
+  DB_NAME: envString,
 
-  DB_SCHEMA: z.string(),
+  DB_SCHEMA: envString,
 
   DB_SSL: envBoolean,
 
