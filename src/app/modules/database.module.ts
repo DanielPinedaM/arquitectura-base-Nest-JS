@@ -1,10 +1,8 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule, TypeOrmModuleOptions } from '@nestjs/typeorm';
-import {
-  ENV_VARS,
-  EnvironmentVariables,
-} from 'environments/env-config.schemas';
+import { ENV_VARS } from 'environments/data-types/enum/environment.enum';
+import { EnvironmentVariables } from 'environments/dto/environment.schemas';
 
 /**
  * ConfigModule ya se registra como global en AppModule junto con la validacion

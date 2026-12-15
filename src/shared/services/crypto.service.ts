@@ -2,10 +2,8 @@ import { log } from '@/shared/data-types/constants/logger.const';
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { AES, enc, lib, mode, pad } from 'crypto-js';
-import {
-  ENV_VARS,
-  EnvironmentVariables,
-} from 'environments/env-config.schemas';
+import { ENV_VARS } from 'environments/data-types/enum/environment.enum';
+import { EnvironmentVariables } from 'environments/dto/environment.schemas';
 
 /** llave y vector de inicializacion que usa el cifrado AES */
 interface ICipherKeys {
@@ -69,7 +67,7 @@ export class CryptoService {
 
   salen de las variables de entorno CRYPTO_SECRET_KEY y CRYPTO_IV, nunca del
   codigo fuente, para que cada ambiente pueda usar su propio secreto.
-  env-config.schemas.ts ya valida al arrancar que ambas existan y midan 16 caracteres,
+  environment.schemas.ts ya valida al arrancar que ambas existan y midan 16 caracteres,
   por eso aqui se pueden afirmar con ! sin volver a comprobarlas.
 
   se derivan en cada llamada, igual que antes, para no compartir estado mutable
