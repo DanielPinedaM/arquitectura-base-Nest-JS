@@ -59,7 +59,7 @@ export const appConfig = registerAs('app', () => ({
   apiPrefix: process.env.API_PREFIX || 'api',
 }));
 
-// config/validation.schemas.ts
+// config/dto/validation.schemas.ts
 // Las variables sin .default() son obligatorias: si faltan o están vacías, la app no arranca
 export const validationSchema = z.object({
   NODE_ENV: z

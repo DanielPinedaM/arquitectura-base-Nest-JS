@@ -41,4 +41,4 @@ Cuando las fuentes se contradicen, gana la de número menor en la columna **Prio
 
 * **PROHIBIDO** usar Zod sin el `StandardSchemaValidationPipe`: librerías de terceros para integrar Zod con Nest.js, pipes de validación custom hechos a mano, DTOs como clase, recibir un DTO en `@Body()`, `@Query()` o `@Param()` sin pasar su schema en la opción `schema`, o `safeParse`/`parse` manual dentro de controllers o handlers
 
-* Los Zod schema deben definirse en un archivo `.schemas.ts` separado, ubicado en la carpeta mas cercana del módulo o recurso donde se utiliza el DTO.
+* Los Zod schema deben definirse en `/dto/[nombre-de-la-feature].schemas.ts` dentro de la carpeta de la feature donde se utiliza el DTO, por ejemplo `src/app/features/auth/login/dto/login.schemas.ts`. El schema de las variables de entorno también sigue esta regla: `environments/dto/environment.schemas.ts`.
