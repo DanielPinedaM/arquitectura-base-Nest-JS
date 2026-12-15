@@ -5,8 +5,8 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { JwtModule } from '@nestjs/jwt';
 import { ScheduleModule } from '@nestjs/schedule';
-import { ENV_VARS } from 'environments/data-types/enum/environment.enum';
 import {
+  ENV_VARS,
   environmentSchema,
   EnvironmentVariables,
 } from 'environments/dto/environment.schemas';

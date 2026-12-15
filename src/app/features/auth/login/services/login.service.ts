@@ -9,8 +9,10 @@ import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import { InjectRepository } from '@nestjs/typeorm';
 import * as bcrypt from 'bcrypt';
-import { ENV_VARS } from 'environments/data-types/enum/environment.enum';
-import { EnvironmentVariables } from 'environments/dto/environment.schemas';
+import {
+  ENV_VARS,
+  EnvironmentVariables,
+} from 'environments/dto/environment.schemas';
 import type { Response } from 'express';
 import { Repository } from 'typeorm';
 

@@ -1,8 +1,10 @@
 import { ILogoutResponse } from '@/app/features/auth/logout/data-types/interface/logout.interfaces';
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { ENV_VARS } from 'environments/data-types/enum/environment.enum';
-import { EnvironmentVariables } from 'environments/dto/environment.schemas';
+import {
+  ENV_VARS,
+  EnvironmentVariables,
+} from 'environments/dto/environment.schemas';
 import type { Response } from 'express';
 
 @Injectable()

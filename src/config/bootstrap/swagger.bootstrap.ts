@@ -6,8 +6,10 @@ import {
 import { INestApplication } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { DocumentBuilder, OpenAPIObject, SwaggerModule } from '@nestjs/swagger';
-import { ENV_VARS } from 'environments/data-types/enum/environment.enum';
-import { EnvironmentVariables } from 'environments/dto/environment.schemas';
+import {
+  ENV_VARS,
+  EnvironmentVariables,
+} from 'environments/dto/environment.schemas';
 
 /** swagger: documentación de la API */
 export function configSwagger(app: INestApplication): void {

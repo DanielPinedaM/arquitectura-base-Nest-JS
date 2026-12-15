@@ -2,8 +2,10 @@ import { log } from '@/shared/data-types/constants/logger.const';
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { randomBytes } from 'crypto';
-import { ENV_VARS } from 'environments/data-types/enum/environment.enum';
-import { EnvironmentVariables } from 'environments/dto/environment.schemas';
+import {
+  ENV_VARS,
+  EnvironmentVariables,
+} from 'environments/dto/environment.schemas';
 import * as fs from 'fs-extra';
 import { DateTime } from 'luxon';
 import * as path from 'path';

@@ -2,8 +2,10 @@ import { AppModule } from '@/app/modules/app.module';
 import { INestApplication } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
-import { ENV_VARS } from 'environments/data-types/enum/environment.enum';
-import { EnvironmentVariables } from 'environments/dto/environment.schemas';
+import {
+  ENV_VARS,
+  EnvironmentVariables,
+} from 'environments/dto/environment.schemas';
 import { json } from 'express';
 
 // #region configuracion de Nest JS

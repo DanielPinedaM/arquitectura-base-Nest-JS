@@ -2,8 +2,10 @@ import { log } from '@/shared/data-types/constants/logger.const';
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { AES, enc, lib, mode, pad } from 'crypto-js';
-import { ENV_VARS } from 'environments/data-types/enum/environment.enum';
-import { EnvironmentVariables } from 'environments/dto/environment.schemas';
+import {
+  ENV_VARS,
+  EnvironmentVariables,
+} from 'environments/dto/environment.schemas';
 
 /** llave y vector de inicializacion que usa el cifrado AES */
 interface ICipherKeys {
