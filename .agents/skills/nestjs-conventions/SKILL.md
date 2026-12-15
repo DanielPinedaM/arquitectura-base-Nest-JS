@@ -213,22 +213,22 @@ La URL de la API es un contrato técnico que consumen otros sistemas, no un text
 **Ejemplo**
 
 ```ts
-// src/app/features/auth/auth.controller.ts
+// src/app/features/auth/login/controllers/login.controller.ts
 
 @Controller({
   path: 'auth', // ruta base del controlador → inglés
 })
-export class AuthController {
+export class LoginController {
   @ApiOperation({ summary: 'iniciar sesión' }) // se lee en Swagger → español
   @Post('login') // ruta del endpoint → inglés
   login(@Body({ schema: loginSchema }) loginDto: LoginDto): Promise<ILoginResponse> {
-    return this.authService.login(loginDto.email, loginDto.password);
+    return this.loginService.login(loginDto.email, loginDto.password);
   }
 }
 ```
 
 ```ts
-// src/app/features/auth/auth.service.ts
+// src/app/features/auth/login/services/login.service.ts
 
 // el cliente muestra este `message` al usuario final → español
 return { message: 'inicio de sesión exitoso', data };
@@ -477,7 +477,8 @@ Siempre usar ruta absoluta en los `import`, utilizando los alias definidos en `p
 import { CryptoService } from '@/shared/services/crypto.service';
 
 // usar el alias environments/ definido en tsconfig.json
-import { ENV_VARS, EnvironmentVariables } from 'environments/env-config.schemas';
+import { ENV_VARS } from 'environments/data-types/enum/environment.enum';
+import { EnvironmentVariables } from 'environments/dto/environment.schemas';
 ```
 
 **Incorrecto:**

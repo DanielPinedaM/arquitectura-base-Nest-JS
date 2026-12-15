@@ -568,7 +568,8 @@ Para que los scripts `debug:*` sirvan para depurar se tiene que escribir `debugg
 ```ts
 import { ConfigService } from '@nestjs/config';
 import { Controller, Get } from '@nestjs/common';
-import { ENV_VARS, EnvironmentVariables } from 'environments/env-config.schemas';
+import { ENV_VARS } from 'environments/data-types/enum/environment.enum';
+import { EnvironmentVariables } from 'environments/dto/environment.schemas';
 
 @ApiTags('Example')
 @Controller('endpoint-example')
