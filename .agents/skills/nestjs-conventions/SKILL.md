@@ -477,8 +477,7 @@ Siempre usar ruta absoluta en los `import`, utilizando los alias definidos en `p
 import { CryptoService } from '@/shared/services/crypto.service';
 
 // usar el alias environments/ definido en tsconfig.json
-import { ENV_VARS } from 'environments/data-types/enum/environment.enum';
-import { EnvironmentVariables } from 'environments/dto/environment.schemas';
+import { ENV_VARS, EnvironmentVariables } from 'environments/dto/environment.schemas';
 ```
 
 **Incorrecto:**
