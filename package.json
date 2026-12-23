@@ -14,33 +14,34 @@
     },
     "runtime": {
       "name": "node",
-      "version": "26.13.1",
+      "version": "26.15.1",
       "onFail": "download"
     }
   },
   "scripts": {
-    "start:local": "nest start --watch --env-file environments/.env.localhost",
-    "start:prod": "nest start --watch --env-file environments/.env.production",
-    "start:test": "nest start --watch --env-file environments/.env.test",
-    "build": "pnpm dlx rimraf dist && node --max_old_space_size=100000 ./node_modules/@nestjs/cli/bin/nest.js build",
-    "dist:test": "node --env-file=./environments/.env.test dist/src/config/bootstrap/main",
-    "dist:prod": "node --env-file=./environments/.env.production dist/src/config/bootstrap/main",
-    "debug:local": "nest start --debug 9000 --watch --env-file environments/.env.localhost",
-    "debug:prod": "nest start --debug 9000 --watch --env-file environments/.env.production",
-    "debug:test": "nest start --debug 9000 --watch --env-file environments/.env.test"
+    "start:local": "NODE_ENV=localhost nest start --watch",
+    "start:prod": "NODE_ENV=production nest start --watch",
+    "start:test": "NODE_ENV=test nest start --watch",
+    "typecheck": "tsc --noEmit",
+    "build": "pnpm typecheck && pnpm dlx rimraf dist && node --max_old_space_size=100000 ./node_modules/@nestjs/cli/bin/nest.js build",
+    "dist:test": "NODE_ENV=test node dist/src/config/bootstrap/main",
+    "dist:prod": "NODE_ENV=production node dist/src/config/bootstrap/main",
+    "debug:local": "NODE_ENV=localhost nest start --debug 9000 --watch",
+    "debug:prod": "NODE_ENV=production nest start --debug 9000 --watch",
+    "debug:test": "NODE_ENV=test nest start --debug 9000 --watch"
   },
   "dependencies": {
-    "@nestjs/axios": "^12.0.1",
     "@nestjs/common": "^12.2.0",
     "@nestjs/config": "^12.0.1",
     "@nestjs/core": "^12.2.0",
+    "@nestjs/http-client": "^1.0.0",
     "@nestjs/jwt": "^12.0.3",
     "@nestjs/platform-express": "^12.2.0",
     "@nestjs/schedule": "^12.0.2",
     "@nestjs/swagger": "^12.0.2",
     "@nestjs/typeorm": "^12.0.2",
+    "@t3-oss/env-core": "^0.13.11",
     "@types/luxon": "^3.7.6",
-    "axios": "^1.20.0",
     "bcrypt": "^6.0.0",
     "cookie-parser": "^1.4.7",
     "crypto-js": "^4.2.0",
@@ -59,6 +60,8 @@
   "devDependencies": {
     "@nestjs/cli": "^12.0.10",
     "@nestjs/schematics": "^12.0.10",
+    "@swc/cli": "^0.8.2",
+    "@swc/core": "^1.16.32",
     "@types/bcrypt": "^6.0.0",
     "@types/cookie-parser": "^1.4.10",
     "@types/crypto-js": "^4.2.2",
@@ -67,7 +70,6 @@
     "@types/node": "^26.6.5",
     "source-map-support": "^0.5.21",
     "ts-loader": "^9.6.2",
-    "ts-node": "^10.9.2",
     "tsconfig-paths": "^4.2.0",
     "typescript": "6.0.3"
   }
